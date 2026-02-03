@@ -274,7 +274,7 @@ export function App() {
         <textarea
           value={jsonInput}
           onChange={(e) => { setJsonInput(e.target.value); setParseError(null); }}
-          placeholder='Вставь JSON...'
+          placeholder='Вставь JSON(Planning Job полностью)...'
           rows={12}
           style={{
             width: '100%',

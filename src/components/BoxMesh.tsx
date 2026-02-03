@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { ThreeEvent } from '@react-three/fiber';
 import { useFrame } from '@react-three/fiber';
-import { Edges } from '@react-three/drei';
+import { Edges, type EdgesRef } from '@react-three/drei';
 import type { Group, Mesh } from 'three';
 import type { MeshStandardMaterial } from 'three';
 import type { Box } from '../data/mockBoxes';
@@ -33,7 +33,7 @@ export function BoxMesh({
 }: BoxMeshProps) {
   const { width, depth, height, color } = box;
   const localMeshRef = useRef<Mesh | null>(null);
-  const edgesRef = useRef<{ material?: { color?: { setRGB: (r: number, g: number, b: number) => void } } } | null>(null);
+  const edgesRef = useRef<EdgesRef | null>(null);
   const isHovered = hoveredBoxId === box.id;
   const isSelected = selectedBoxId === box.id;
 
@@ -61,12 +61,13 @@ export function BoxMesh({
     }
 
     const edges = edgesRef.current;
-    if (edges?.material?.color && isSelected && !showCollisionGlow) {
+    const edgeMat = edges?.material as { color?: { setRGB: (r: number, g: number, b: number) => void } } | undefined;
+    if (edgeMat?.color && isSelected && !showCollisionGlow) {
       const blink = Math.sin(state.clock.elapsedTime * 4) > 0;
       if (blink) {
-        edges.material.color.setRGB(1, 0.85, 0);
+        edgeMat.color.setRGB(1, 0.85, 0);
       } else {
-        edges.material.color.setRGB(0.4, 0.35, 0);
+        edgeMat.color.setRGB(0.4, 0.35, 0);
       }
     }
   });
