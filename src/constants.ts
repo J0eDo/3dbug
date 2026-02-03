@@ -1,5 +1,5 @@
 /** Длительность анимации перехода 2D ↔ 3D (мс) */
-export const TRANSITION_DURATION_MS = 2000;
+export const TRANSITION_DURATION_MS = 1300;
 
 /** Размеры контейнера (произвольные для прототипа) */
 export const CONTAINER_WIDTH = 24;

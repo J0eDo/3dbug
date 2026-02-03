@@ -1,0 +1,1170 @@
+{
+  "_id": "zkNZVufzqkxGs9ipJ",
+  "actionType": "planning",
+  "info": {
+    "companyId": "Sq4PmkneQL5PwdJ6T",
+    "userId": "2BJYXGkYt56w7Lsn5"
+  },
+  "request": [
+    {
+      "params": {
+        "algorithmName": "Vroom",
+        "routingTimeWindow": {
+          "start": 1770179400,
+          "end": 1770213600
+        },
+        "useGeozoneAlgorithm": false,
+        "tailStorage": true,
+        "considerWeight": true,
+        "considerVolume": true,
+        "startPoint": "depot",
+        "uniformDistribution": "num_tasks",
+        "uniformDistributionFactor": 10,
+        "optimizationConfig": "optimizeDistance",
+        "veeroute_config": "optimize_distance",
+        "proximityFactor": 4,
+        "vehicleFixedCost": 0,
+        "minGoodsPrice": 0,
+        "minWeight": 0,
+        "combinePointsTurnedOn": true,
+        "combineServiceTimeTurnedOn": false,
+        "combineNumberOfTasks": false,
+        "considerCategory": false,
+        "considerClient": false,
+        "considerCourierWorkingShift": false,
+        "considerPriority": false,
+        "considerTransportType": false,
+        "considerCategoryPriority": false,
+        "avoidTolls": false,
+        "multiPickup": false,
+        "appsCompatibility": false,
+        "minApps": 0,
+        "maxApps": 1000,
+        "tripDurationTurnedOn": false,
+        "tripDuration": 0,
+        "caseVolumeTurnedOn": false,
+        "caseVolume": 0,
+        "maxUniquePickups": 0,
+        "parkingTime": 0,
+        "addToExistingRoute": false,
+        "usePlanningScript": false,
+        "depotLoadingTurnedOn": false,
+        "companyId": "Sq4PmkneQL5PwdJ6T",
+        "userId": "2BJYXGkYt56w7Lsn5",
+        "actionType": "planning",
+        "tailStorageOptions": null,
+        "iterations": 100,
+        "speedRate": 1,
+        "timeZoneName": "Asia/Tashkent",
+        "considerJams": false,
+        "emptyDeliveryToPickup": false,
+        "considerCompartments": false,
+        "considerDimensions": true,
+        "locationGroupsParams": null,
+        "considerServiceLunch": false,
+        "canSplitJob": false,
+        "endTimeInTimeWindow": false,
+        "defaultPriority": false,
+        "vroomInitTasks": 32,
+        "algorithmType": "MINIMIZE_COST"
+      },
+      "vehicles": [
+        {
+          "id": "oF6PDXFcNkodr3gYF",
+          "fullName": "Тестовый водитель 1",
+          "skills": [
+            "0"
+          ],
+          "cargo": {
+            "weight": 1000000,
+            "volume": 8000000,
+            "custom": 0,
+            "dimensions": {
+              "height": 200,
+              "width": 200,
+              "length": 200
+            }
+          },
+          "startLocation": {
+            "lat": 41.23974443522574,
+            "lng": 69.31650996208192
+          },
+          "endLocation": {
+            "lat": 41.23974443522574,
+            "lng": 69.31650996208192
+          },
+          "costs": {
+            "costPerDistance": 1,
+            "costPerTime": 1,
+            "costPerServiceTime": 0,
+            "costPerWaitingTime": 1,
+            "fixed": 0
+          },
+          "workingTime": {
+            "start": 1770179400,
+            "end": 1770213600
+          },
+          "transportType": "default",
+          "parkingTime": 0,
+          "maxServices": 1000,
+          "maxTripDuration": null,
+          "proximityFactor": 4,
+          "zones": [],
+          "isReturnToDepot": true,
+          "minGoodsPrice": 0,
+          "minWeight": 0
+        }
+      ],
+      "pickups": [],
+      "deliveries": [
+        {
+          "id": "6i4rgSYXksBNZCLfW",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            },
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "oDPjAhyHSpG5FtvRq",
+          "customId": "197170",
+          "goodsPrice": 50,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.26124568562955,
+            "lat": 41.345016684276125
+          }
+        },
+        {
+          "id": "9peZE48gcRTpiz3wc",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            },
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "27ANiTHZCKS9Kwxn5",
+          "customId": "197178",
+          "goodsPrice": 50,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.27858352661134,
+            "lat": 41.343246245652615
+          }
+        },
+        {
+          "id": "EizkJAhtywduBFiqz",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            },
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "k9kXG6Au6JDFXYrnf",
+          "customId": "197177",
+          "goodsPrice": 36,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.25978660583498,
+            "lat": 41.344437546191806
+          }
+        },
+        {
+          "id": "KeorZivogKnaHfKur",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "qsYjyAAstDXyJB3xR",
+          "customId": "197175",
+          "goodsPrice": 30,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.26193237304689,
+            "lat": 41.34730737031983
+          }
+        },
+        {
+          "id": "bMq48Jhb7afPQcYso",
+          "cargos": [
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "G9u3JFKZfHoFzmujx",
+          "customId": "197171",
+          "goodsPrice": 30,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.25643919850701,
+            "lat": 41.338322942039895
+          }
+        },
+        {
+          "id": "ceWofLjxFKMynEfn7",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "jBFY5oFsKQMAD8B7a",
+          "customId": "197169",
+          "goodsPrice": 30,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.27394866943361,
+            "lat": 41.3192077704715
+          }
+        },
+        {
+          "id": "eMEtSKwqPrPEmCPqr",
+          "cargos": [
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "nQfyoeqMw5KAgxeLg",
+          "customId": "197173",
+          "goodsPrice": 21,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.27515029907228,
+            "lat": 41.33992676055905
+          }
+        },
+        {
+          "id": "omyL4bEu5oX6mv49K",
+          "cargos": [
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "YL8anyehdjDy2CsM2",
+          "customId": "197172",
+          "goodsPrice": 30,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.26433563232423,
+            "lat": 41.33338798264029
+          }
+        },
+        {
+          "id": "rKLziFQWvLSr8uS8J",
+          "cargos": [
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            },
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "AxuT7bgNL7Y89dWfG",
+          "customId": "197174",
+          "goodsPrice": 40,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.2682151857298,
+            "lat": 41.349071245002136
+          }
+        },
+        {
+          "id": "yPf7HHAfLG4h2nK8k",
+          "cargos": [
+            {
+              "weight": 250,
+              "volume": 1200,
+              "custom": 0,
+              "dimensions": {
+                "height": 2,
+                "width": 30,
+                "length": 20,
+                "goodId": "P4YZ3sYhFtUVuL0T0"
+              }
+            },
+            {
+              "weight": 850,
+              "volume": 100,
+              "custom": 0,
+              "dimensions": {
+                "height": 1,
+                "width": 8,
+                "length": 18,
+                "goodId": "XQwm3ZvGJerTojLtQ"
+              }
+            },
+            {
+              "weight": 470,
+              "volume": 600,
+              "custom": 0,
+              "dimensions": {
+                "height": 17,
+                "width": 6,
+                "length": 6,
+                "goodId": "U6Ly3tcwpABQSfKlA"
+              }
+            }
+          ],
+          "priority": 1,
+          "skills": [
+            "0"
+          ],
+          "zones": [],
+          "clientId": "b4x37hY4WugsMdbCL",
+          "customId": "197179",
+          "goodsPrice": 85,
+          "timeWindow": {
+            "start": 1770177645,
+            "end": 1770220846
+          },
+          "serviceTime": 600,
+          "location": {
+            "lng": 69.26988029270434,
+            "lat": 41.34064850804345
+          }
+        }
+      ],
+      "shipments": []
+    }
+  ],
+  "startDate": {
+    "$date": "2026-02-03T11:47:00.042Z"
+  },
+  "status": "appointed",
+  "unassigned": [],
+  "algorithmName": "Vroom",
+  "hash": "",
+  "planningId": "6981e0347fca1ad615789e31",
+  "cost": 0,
+  "departureTime": 1770179400,
+  "endDate": {
+    "$date": "2026-02-03T11:47:01.208Z"
+  },
+  "execTime": 1044,
+  "response": [
+    {
+      "oF6PDXFcNkodr3gYF": [
+        {
+          "type": "start",
+          "distance": 0,
+          "tripDuration": 0,
+          "travelTime": 0,
+          "arrivalTime": 1770179400,
+          "startTime": 1770179400,
+          "endTime": 1770179400
+        },
+        {
+          "id": "ceWofLjxFKMynEfn7",
+          "type": "delivery",
+          "distance": 11963,
+          "tripDuration": 1292,
+          "travelTime": 1292,
+          "arrivalTime": 1770180692,
+          "startTime": 1770180692,
+          "endTime": 1770181292,
+          "dimensionGoods": [
+            {
+              "id": 17,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 11,
+                "row": 11,
+                "column": 1,
+                "load_sequence": 12,
+                "coordinates": {
+                  "x": 150,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "omyL4bEu5oX6mv49K",
+          "type": "delivery",
+          "distance": 14286,
+          "tripDuration": 2165,
+          "travelTime": 1565,
+          "arrivalTime": 1770181565,
+          "startTime": 1770181565,
+          "endTime": 1770182165,
+          "dimensionGoods": [
+            {
+              "id": 22,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 22,
+                "row": 22,
+                "column": 1,
+                "load_sequence": 23,
+                "coordinates": {
+                  "x": 104,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 23,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 1,
+                "row": 1,
+                "column": 0,
+                "load_sequence": 2,
+                "coordinates": {
+                  "x": 30,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bMq48Jhb7afPQcYso",
+          "type": "delivery",
+          "distance": 15984,
+          "tripDuration": 2994,
+          "travelTime": 1794,
+          "arrivalTime": 1770182394,
+          "startTime": 1770182394,
+          "endTime": 1770182994,
+          "dimensionGoods": [
+            {
+              "id": 14,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 21,
+                "row": 21,
+                "column": 1,
+                "load_sequence": 22,
+                "coordinates": {
+                  "x": 132,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 15,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 2,
+                "row": 2,
+                "column": 0,
+                "load_sequence": 3,
+                "coordinates": {
+                  "x": 60,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "EizkJAhtywduBFiqz",
+          "type": "delivery",
+          "distance": 17239,
+          "tripDuration": 3770,
+          "travelTime": 1970,
+          "arrivalTime": 1770183170,
+          "startTime": 1770183170,
+          "endTime": 1770183770,
+          "dimensionGoods": [
+            {
+              "id": 7,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 14,
+                "row": 14,
+                "column": 2,
+                "load_sequence": 15,
+                "coordinates": {
+                  "x": 126,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 8,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 20,
+                "row": 20,
+                "column": 0,
+                "load_sequence": 21,
+                "coordinates": {
+                  "x": 180,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 9,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 5,
+                "row": 5,
+                "column": 0,
+                "load_sequence": 6,
+                "coordinates": {
+                  "x": 150,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "6i4rgSYXksBNZCLfW",
+          "type": "delivery",
+          "distance": 17571,
+          "tripDuration": 4471,
+          "travelTime": 2071,
+          "arrivalTime": 1770183871,
+          "startTime": 1770183871,
+          "endTime": 1770184471,
+          "dimensionGoods": [
+            {
+              "id": 0,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 13,
+                "row": 13,
+                "column": 2,
+                "load_sequence": 14,
+                "coordinates": {
+                  "x": 0,
+                  "y": 4,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 1,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 19,
+                "row": 19,
+                "column": 3,
+                "load_sequence": 20,
+                "coordinates": {
+                  "x": 36,
+                  "y": 4,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "rKLziFQWvLSr8uS8J",
+          "type": "delivery",
+          "distance": 18464,
+          "tripDuration": 5196,
+          "travelTime": 2196,
+          "arrivalTime": 1770184596,
+          "startTime": 1770184596,
+          "endTime": 1770185196,
+          "dimensionGoods": [
+            {
+              "id": 25,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 12,
+                "row": 12,
+                "column": 2,
+                "load_sequence": 13,
+                "coordinates": {
+                  "x": 30,
+                  "y": 4,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 26,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 17,
+                "row": 17,
+                "column": 2,
+                "load_sequence": 18,
+                "coordinates": {
+                  "x": 66,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 27,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 7,
+                "row": 7,
+                "column": 1,
+                "load_sequence": 8,
+                "coordinates": {
+                  "x": 30,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "KeorZivogKnaHfKur",
+          "type": "delivery",
+          "distance": 19170,
+          "tripDuration": 5885,
+          "travelTime": 2285,
+          "arrivalTime": 1770185285,
+          "startTime": 1770185285,
+          "endTime": 1770185885,
+          "dimensionGoods": [
+            {
+              "id": 11,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 10,
+                "row": 10,
+                "column": 1,
+                "load_sequence": 11,
+                "coordinates": {
+                  "x": 90,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 12,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 6,
+                "row": 6,
+                "column": 1,
+                "load_sequence": 7,
+                "coordinates": {
+                  "x": 0,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "yPf7HHAfLG4h2nK8k",
+          "type": "delivery",
+          "distance": 20563,
+          "tripDuration": 6614,
+          "travelTime": 2414,
+          "arrivalTime": 1770186014,
+          "startTime": 1770186014,
+          "endTime": 1770186614,
+          "dimensionGoods": [
+            {
+              "id": 29,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 3,
+                "row": 3,
+                "column": 0,
+                "load_sequence": 4,
+                "coordinates": {
+                  "x": 90,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 30,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 18,
+                "row": 18,
+                "column": 3,
+                "load_sequence": 19,
+                "coordinates": {
+                  "x": 6,
+                  "y": 4,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 31,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 8,
+                "row": 8,
+                "column": 1,
+                "load_sequence": 9,
+                "coordinates": {
+                  "x": 60,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "9peZE48gcRTpiz3wc",
+          "type": "delivery",
+          "distance": 21817,
+          "tripDuration": 7326,
+          "travelTime": 2526,
+          "arrivalTime": 1770186726,
+          "startTime": 1770186726,
+          "endTime": 1770187326,
+          "dimensionGoods": [
+            {
+              "id": 3,
+              "height": 17,
+              "width": 6,
+              "length": 6,
+              "description": "U6Ly3tcwpABQSfKlA",
+              "placement": {
+                "layer": 9,
+                "row": 9,
+                "column": 1,
+                "load_sequence": 10,
+                "coordinates": {
+                  "x": 120,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 4,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 15,
+                "row": 15,
+                "column": 2,
+                "load_sequence": 16,
+                "coordinates": {
+                  "x": 156,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 5,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 4,
+                "row": 4,
+                "column": 0,
+                "load_sequence": 5,
+                "coordinates": {
+                  "x": 120,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "eMEtSKwqPrPEmCPqr",
+          "type": "delivery",
+          "distance": 22285,
+          "tripDuration": 7961,
+          "travelTime": 2561,
+          "arrivalTime": 1770187361,
+          "startTime": 1770187361,
+          "endTime": 1770187961,
+          "dimensionGoods": [
+            {
+              "id": 19,
+              "height": 1,
+              "width": 8,
+              "length": 18,
+              "description": "XQwm3ZvGJerTojLtQ",
+              "placement": {
+                "layer": 16,
+                "row": 16,
+                "column": 2,
+                "load_sequence": 17,
+                "coordinates": {
+                  "x": 96,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            },
+            {
+              "id": 20,
+              "height": 2,
+              "width": 30,
+              "length": 20,
+              "description": "P4YZ3sYhFtUVuL0T0",
+              "placement": {
+                "layer": 0,
+                "row": 0,
+                "column": 0,
+                "load_sequence": 1,
+                "coordinates": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "end",
+          "distance": 37482,
+          "tripDuration": 9995,
+          "travelTime": 3995,
+          "arrivalTime": 1770189395,
+          "startTime": 1770189395,
+          "endTime": 1770189395
+        }
+      ],
+      "unassigned": []
+    }
+  ]
+}
