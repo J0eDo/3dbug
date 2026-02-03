@@ -13,6 +13,7 @@ interface BoxMeshProps {
   progressRef: React.MutableRefObject<number>;
   hoveredBoxId: string | null;
   selectedBoxId: string | null;
+  showCollisionGlow?: boolean;
   onHover?: (box: Box, e: ThreeEvent<PointerEvent>) => void;
   onHoverEnd?: () => void;
   onBoxClick?: (boxId: string) => void;
@@ -25,24 +26,49 @@ export function BoxMesh({
   progressRef,
   hoveredBoxId,
   selectedBoxId,
+  showCollisionGlow = false,
   onHover,
   onHoverEnd,
   onBoxClick,
 }: BoxMeshProps) {
   const { width, depth, height, color } = box;
   const localMeshRef = useRef<Mesh | null>(null);
+  const edgesRef = useRef<{ material?: { color?: { setRGB: (r: number, g: number, b: number) => void } } } | null>(null);
   const isHovered = hoveredBoxId === box.id;
   const isSelected = selectedBoxId === box.id;
 
-  useFrame(() => {
-    if (!localMeshRef.current?.material) return;
-    const mat = localMeshRef.current.material as MeshStandardMaterial;
+  useFrame((state) => {
+    const mesh = localMeshRef.current;
+    if (!mesh?.material) return;
+    const mat = mesh.material as MeshStandardMaterial;
     const in3D = progressRef.current > 0.5;
     const highlighted = isHovered || isSelected;
     const useTransparency = in3D && !highlighted;
     mat.transparent = true;
     mat.opacity = useTransparency ? 0.5 : 1;
     mat.depthWrite = !useTransparency;
+
+    if (showCollisionGlow) {
+      mat.emissive?.setHex(0xcc2200);
+      mat.emissiveIntensity = 0.6;
+    } else if (isSelected) {
+      mat.emissive?.setHex(0xffcc00);
+      const blink = Math.sin(state.clock.elapsedTime * 4) > 0;
+      mat.emissiveIntensity = blink ? 0.45 : 0;
+    } else {
+      mat.emissive?.setHex(0x000000);
+      mat.emissiveIntensity = 0;
+    }
+
+    const edges = edgesRef.current;
+    if (edges?.material?.color && isSelected && !showCollisionGlow) {
+      const blink = Math.sin(state.clock.elapsedTime * 4) > 0;
+      if (blink) {
+        edges.material.color.setRGB(1, 0.85, 0);
+      } else {
+        edges.material.color.setRGB(0.4, 0.35, 0);
+      }
+    }
   });
 
   return (
@@ -69,7 +95,11 @@ export function BoxMesh({
           transparent
           opacity={1}
         />
-        <Edges threshold={5} color={isSelected ? '#f0c020' : '#333'} />
+        <Edges
+          ref={edgesRef}
+          threshold={5}
+          color={showCollisionGlow ? '#ff4422' : isSelected ? '#f0c020' : '#333'}
+        />
       </mesh>
     </group>
   );

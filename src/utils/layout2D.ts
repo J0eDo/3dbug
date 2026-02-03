@@ -1,4 +1,5 @@
 import type { Box } from '../data/mockBoxes';
+import { getFootprint } from '../data/mockBoxes';
 import { CONTAINER_WIDTH, CONTAINER_DEPTH } from '../constants';
 
 const GAP = 0.2;
@@ -13,7 +14,7 @@ export interface ContainerSize {
   depth: number;
 }
 
-/** Ряды: заполнение по X, перенос на новую строку по Z при переполнении ширины */
+/** Ряды: заполнение по X по footprint, позиции — центры прямоугольников */
 export function computeLayout2DRows(
   boxes: Box[],
   container?: ContainerSize
@@ -25,20 +26,21 @@ export function computeLayout2DRows(
   let maxDepthInRow = 0;
 
   for (const box of boxes) {
-    if (x + box.width > width && x > 0) {
+    const { w: fw, d: fd } = getFootprint(box);
+    if (x + fw > width && x > 0) {
       z += maxDepthInRow + GAP;
       x = 0;
       maxDepthInRow = 0;
     }
-    result.push({ x, z });
-    x += box.width + GAP;
-    maxDepthInRow = Math.max(maxDepthInRow, box.depth);
+    result.push({ x: x + fw / 2, z: z + fd / 2 });
+    x += fw + GAP;
+    maxDepthInRow = Math.max(maxDepthInRow, fd);
   }
 
   return result;
 }
 
-/** Столбцы: заполнение по Z, новый столбец по X при переполнении глубины */
+/** Столбцы: заполнение по Z по footprint, позиции — центры */
 export function computeLayout2DColumns(
   boxes: Box[],
   container?: ContainerSize
@@ -50,14 +52,15 @@ export function computeLayout2DColumns(
   let maxWidthInCol = 0;
 
   for (const box of boxes) {
-    if (z + box.depth > depth && z > 0) {
+    const { w: fw, d: fd } = getFootprint(box);
+    if (z + fd > depth && z > 0) {
       x += maxWidthInCol + GAP;
       z = 0;
       maxWidthInCol = 0;
     }
-    result.push({ x, z });
-    z += box.depth + GAP;
-    maxWidthInCol = Math.max(maxWidthInCol, box.width);
+    result.push({ x: x + fw / 2, z: z + fd / 2 });
+    z += fd + GAP;
+    maxWidthInCol = Math.max(maxWidthInCol, fw);
   }
 
   return result;

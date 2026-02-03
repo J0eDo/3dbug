@@ -10,8 +10,9 @@ import {
 } from '../constants';
 import type { ContainerDimensions } from '../parsing/types';
 
-const TICK_HEIGHT = 0.25;
+const TICK_HEIGHT = 0.5;
 const TICK_STEP = 5;
+const LABEL_OFFSET = 0.6;
 
 function buildScaleGeometry(w: number, d: number, h: number) {
   const segments: number[] = [];
@@ -74,17 +75,17 @@ export function ContainerScaleAndLabels({ progressRef, container, showLabels = t
       {showLabels && (
         <>
           {xLabels.map((i) => (
-            <Html key={`x-${i}`} position={[i, -0.5, 0]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
+            <Html key={`x-${i}`} position={[i, -LABEL_OFFSET, -LABEL_OFFSET]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
               {i}
             </Html>
           ))}
           {zLabels.map((i) => (
-            <Html key={`z-${i}`} position={[0, -0.5, i]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
+            <Html key={`z-${i}`} position={[LABEL_OFFSET, -LABEL_OFFSET, i]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
               {i}
             </Html>
           ))}
           {yLabels.map((i) => (
-            <Html key={`y-${i}`} position={[-0.5, i, 0]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
+            <Html key={`y-${i}`} position={[-LABEL_OFFSET, i, LABEL_OFFSET]} center style={{ fontSize: 20, color: '#333', pointerEvents: 'none' }}>
               {i}
             </Html>
           ))}

@@ -3,6 +3,7 @@ import type { Group } from 'three';
 import type { Mesh } from 'three';
 import { useFrame } from '@react-three/fiber';
 import type { Box } from '../data/mockBoxes';
+import { getFootprint } from '../data/mockBoxes';
 import type { ViewMode } from '../hooks/useBoxTransition';
 import type { Layout2DPoint } from '../utils/layout2D';
 import { getBoxTransformAtProgress } from '../hooks/useBoxTransition';
@@ -22,6 +23,8 @@ interface BoxesProps {
   last2DModeRef: React.MutableRefObject<ViewMode>;
   hoveredBoxId: string | null;
   selectedBoxId: string | null;
+  showCollisions?: boolean;
+  collidingBoxIds?: Set<string>;
   onHover?: (box: Box, x: number, y: number) => void;
   onHoverEnd?: () => void;
   onBoxClick?: (boxId: string) => void;
@@ -37,6 +40,8 @@ export function Boxes({
   last2DModeRef,
   hoveredBoxId,
   selectedBoxId,
+  showCollisions = false,
+  collidingBoxIds,
   onHover,
   onHoverEnd,
   onBoxClick,
@@ -69,7 +74,13 @@ export function Boxes({
       const t = getBoxTransformAtProgress(box, p, layout2DPoint);
       group.position.set(t.x, t.y, t.z);
       group.rotation.y = (t.rotation * Math.PI) / 180;
-      mesh.scale.y = Math.max(0.001, t.heightScale);
+      const in2D = p < 0.5;
+      if (in2D) {
+        const { w: fw, d: fd } = getFootprint(box);
+        mesh.scale.set(fw / box.width, Math.max(0.001, t.heightScale), fd / box.depth);
+      } else {
+        mesh.scale.set(1, Math.max(0.001, t.heightScale), 1);
+      }
     }
   });
 
@@ -88,6 +99,7 @@ export function Boxes({
           progressRef={progressRef}
           hoveredBoxId={hoveredBoxId}
           selectedBoxId={selectedBoxId}
+          showCollisionGlow={showCollisions && (collidingBoxIds?.has(box.id) ?? false)}
           onHover={
             onHover
               ? (box, e) => onHover(box, e.nativeEvent.clientX, e.nativeEvent.clientY)

@@ -7,6 +7,7 @@ import { ContainerScaleAndLabels } from './components/ContainerScaleAndLabels';
 import { parsePlanningJson } from './parsing/parsePlanningJson';
 import type { ParsedPlanningData } from './parsing/types';
 import type { Box } from './data/mockBoxes';
+import { getCollidingBoxIds } from './utils/collision';
 
 const MODES = [
   { id: '3d' as const, label: '3D' },
@@ -23,7 +24,8 @@ export function App() {
   const [orbitEnabled, setOrbitEnabled] = useState(false);
   const [jsonPanelOpen, setJsonPanelOpen] = useState(false);
   const [jsonInput, setJsonInput] = useState('');
-  const [showScaleLabels, setShowScaleLabels] = useState(true);
+  const [showScaleLabels, setShowScaleLabels] = useState(false);
+  const [showCollisions, setShowCollisions] = useState(false);
 
   const { currentBoxes, currentContainer, containerSize } = useMemo(() => {
     if (parsedData && selectedCourierId && parsedData.byCourier[selectedCourierId]) {
@@ -53,7 +55,12 @@ export function App() {
     layout2DColumns,
     last2DModeRef,
     layoutBlendRef,
-  } = useBoxTransition(currentBoxes, 'rows', containerSize);
+  } = useBoxTransition(currentBoxes, '3d', containerSize);
+
+  const collidingBoxIds = useMemo(() => {
+    if (!showCollisions || boxes.length === 0) return new Set<string>();
+    return getCollidingBoxIds(boxes);
+  }, [showCollisions, boxes]);
 
   const handleBoxClick = (boxId: string) => {
     setSelectedBoxId((prev) => (prev === boxId ? null : boxId));
@@ -103,6 +110,8 @@ export function App() {
           last2DModeRef={last2DModeRef}
           hoveredBoxId={tooltip?.box?.id ?? null}
           selectedBoxId={selectedBoxId}
+          showCollisions={showCollisions}
+          collidingBoxIds={collidingBoxIds}
           onHover={(box, x, y) => setTooltip({ box, x, y })}
           onHoverEnd={() => setTooltip(null)}
           onBoxClick={handleBoxClick}
@@ -131,7 +140,15 @@ export function App() {
             onChange={(e) => setShowScaleLabels(e.target.checked)}
           />
           Показывать шкалы координат
-         </label>
+        </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', color: '#fff', fontSize: 14, marginTop: 8 }}>
+          <input
+            type="checkbox"
+            checked={showCollisions}
+            onChange={(e) => setShowCollisions(e.target.checked)}
+          />
+          Коллизии (свечение)
+        </label>
       </div>
 
       {tooltip && (
@@ -153,6 +170,9 @@ export function App() {
         >
           <div style={{ fontWeight: 600 }}>ID: {tooltip.box.id}</div>
           <div>Размеры: {tooltip.box.width} × {tooltip.box.depth} × {tooltip.box.height}</div>
+          {tooltip.box.loadSequence != null && (
+            <div>Очередь загрузки: {tooltip.box.loadSequence}</div>
+          )}
           <div>
             x: {(tooltip.box.placementCoordinates?.x ?? tooltip.box.layout3D.x).toFixed(1)}
             {'  '}
@@ -289,49 +309,37 @@ export function App() {
         >
           Принять
         </button>
+        {parsedData && parsedData.courierIds.length > 0 && (
+          <>
+            <div style={{ marginTop: 12, paddingTop: 8, borderTop: '1px solid #444' }}>
+              <span style={{ fontSize: 12, color: '#aaa', marginBottom: 4, display: 'block' }}>Курьер</span>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 4, maxHeight: 120, overflowY: 'auto' }}>
+                {parsedData.courierIds.map((cid) => (
+                  <button
+                    key={cid}
+                    type="button"
+                    onClick={() => setSelectedCourierId(cid)}
+                    style={{
+                      padding: '6px 10px',
+                      fontSize: 12,
+                      cursor: 'pointer',
+                      border: 'none',
+                      borderRadius: 6,
+                      background: selectedCourierId === cid ? '#444' : 'transparent',
+                      color: '#fff',
+                      textAlign: 'left',
+                      fontFamily: 'monospace',
+                    }}
+                    title={cid}
+                  >
+                    {cid.length > 14 ? `${cid.slice(0, 14)}…` : cid}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
-
-      {parsedData && parsedData.courierIds.length > 0 && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 56,
-            right: 16,
-            zIndex: 9,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 6,
-            background: '#222',
-            borderRadius: 8,
-            padding: 10,
-            maxHeight: 200,
-            overflowY: 'auto',
-          }}
-        >
-          <span style={{ fontSize: 12, color: '#aaa', marginBottom: 4 }}>Курьер</span>
-          {parsedData.courierIds.map((cid) => (
-            <button
-              key={cid}
-              type="button"
-              onClick={() => setSelectedCourierId(cid)}
-              style={{
-                padding: '8px 12px',
-                fontSize: 12,
-                cursor: 'pointer',
-                border: 'none',
-                borderRadius: 6,
-                background: selectedCourierId === cid ? '#444' : 'transparent',
-                color: '#fff',
-                textAlign: 'left',
-                fontFamily: 'monospace',
-              }}
-              title={cid}
-            >
-              {cid.slice(0, 12)}…
-            </button>
-          ))}
-        </div>
-      )}
     </div>
   );
 }

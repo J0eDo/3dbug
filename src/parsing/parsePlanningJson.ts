@@ -131,6 +131,8 @@ export function parsePlanningJson(raw: unknown): ParseResult {
         if (!isNumber(cx) || !isNumber(cy) || !isNumber(cz)) {
           return { success: false, error: 'placement.coordinates.x, y, z обязательны и должны быть числами' };
         }
+        const loadSequence = placement.load_sequence;
+        const loadSeq = isNumber(loadSequence) ? loadSequence : undefined;
 
         const boxId = String(gId ?? `${id}-${boxIndex}`);
         const name = isString(description) ? description : boxId;
@@ -145,9 +147,11 @@ export function parsePlanningJson(raw: unknown): ParseResult {
           depth: gLength,
           height: gHeight,
           color: getColor(boxIndex),
-          layout2D: { x: cx, z: cz },
+          orientation: 'normal',
+          layout2D: { x: cx + gWidth / 2, z: cz + gLength / 2 },
           layout3D: { x, y, z, rotation: 0 },
           placementCoordinates: { x: cx, y: cy, z: cz },
+          loadSequence: loadSeq,
         });
         boxIndex += 1;
       }
