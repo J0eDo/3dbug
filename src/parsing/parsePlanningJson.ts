@@ -100,11 +100,21 @@ export function parsePlanningJson(raw: unknown): ParseResult {
 
     const boxes: Box[] = [];
     let boxIndex = 0;
+    const orderColorByOrderId = new Map<string, string>();
+    let orderColorIndex = 0;
 
     for (const step of routeSteps) {
       if (!isObject(step)) continue;
       const dimensionGoods = step.dimensionGoods;
       if (!isArray(dimensionGoods)) continue;
+
+      const orderId = isString(step.id) ? step.id : `order-${orderColorIndex}`;
+      let orderColor = orderColorByOrderId.get(orderId);
+      if (orderColor === undefined) {
+        orderColor = getColor(orderColorIndex);
+        orderColorByOrderId.set(orderId, orderColor);
+        orderColorIndex += 1;
+      }
 
       for (const good of dimensionGoods) {
         if (!isObject(good)) continue;
@@ -146,12 +156,13 @@ export function parsePlanningJson(raw: unknown): ParseResult {
           width: gWidth,
           depth: gLength,
           height: gHeight,
-          color: getColor(boxIndex),
+          color: orderColor,
           orientation: 'normal',
           layout2D: { x: cx + gWidth / 2, z: cz + gLength / 2 },
           layout3D: { x, y, z, rotation: 0 },
           placementCoordinates: { x: cx, y: cy, z: cz },
           loadSequence: loadSeq,
+          orderId,
         });
         boxIndex += 1;
       }
