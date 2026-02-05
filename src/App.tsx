@@ -169,6 +169,9 @@ export function App() {
           }}
         >
           <div style={{ fontWeight: 600 }}>ID: {tooltip.box.id}</div>
+          {tooltip.box.orderId != null && (
+            <div>ID заказа: {tooltip.box.orderId}</div>
+          )}
           <div>Размеры: {tooltip.box.width} × {tooltip.box.depth} × {tooltip.box.height}</div>
           {tooltip.box.loadSequence != null && (
             <div>Очередь загрузки: {tooltip.box.loadSequence}</div>

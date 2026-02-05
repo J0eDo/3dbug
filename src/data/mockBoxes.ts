@@ -16,6 +16,8 @@ export interface Box {
   placementCoordinates?: { x: number; y: number; z: number };
   /** Очередь загрузки из placement.load_sequence */
   loadSequence?: number;
+  /** ID заказа (доставки) из step.id в response */
+  orderId?: string;
 }
 
 /** Размеры отпечатка в плане XZ: normal → (width, depth), rotated → (depth, width) */
